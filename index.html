@@ -65,7 +65,7 @@ body.powered .traces .pad{stroke:var(--bright)}
 .portrait figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:780px){.hero-in{grid-template-columns:1fr;padding-top:38px;gap:36px}.portrait{width:min(248px,70vw)}.hero h1{font-size:clamp(2.6rem,12.5vw,3.4rem)}.stats{gap:14px 30px}.eyebrow{font-size:.68rem}}
 /* Live circuit demo */
-.circuit{position:relative;background:var(--navy);color:#eaf3fd;border-radius:20px;margin-bottom:clamp(44px,7vw,72px);padding:clamp(26px,4.5vw,44px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:center;overflow:hidden;transition:box-shadow .7s}
+.circuit{position:relative;background:var(--navy);color:#eaf3fd;border-radius:20px;margin-bottom:clamp(44px,7vw,72px);padding:clamp(26px,4.5vw,44px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:center;overflow:hidden;transition:box-shadow .7s}
 .circuit::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 62% 42%,rgba(245,184,61,0),transparent 65%);transition:background .7s;pointer-events:none}
 body.powered .circuit{box-shadow:0 18px 60px -18px rgba(245,184,61,.45)}
 body.powered .circuit::before{background:radial-gradient(520px 300px at 62% 42%,rgba(245,184,61,.22),transparent 65%)}
@@ -80,19 +80,24 @@ body.powered .circuit-status{color:var(--amber)}
 body.powered .circuit-status .lamp-dot{background:var(--amber);box-shadow:0 0 12px rgba(245,184,61,.9)}
 .lamp-toggle{font:inherit;font-weight:700;font-size:.9rem;color:#050e1d;background:var(--bright);border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;transition:background .15s,transform .15s}
 .lamp-toggle:hover{background:#5ee0f5}.lamp-toggle:active{transform:translateY(1px)}
-.stage{position:relative;aspect-ratio:560/262;max-width:640px;width:100%;justify-self:center}
+.stage{position:relative;aspect-ratio:660/360;max-width:700px;width:100%;justify-self:center}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .stage .wire{fill:none;stroke:#33506f;stroke-width:3;stroke-linecap:round;transition:stroke .5s}
 body.powered .stage .wire{stroke:#7d94ad}
+.stage .trav{transition:stroke .4s}
+.stage[data-a="0"][data-b="0"] .trav-1,.stage[data-a="1"][data-b="1"] .trav-2{stroke:var(--amber)}
 .stage .current{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 16;opacity:0;transition:opacity .4s;will-change:stroke-dashoffset}
 body.powered .stage .current{opacity:1;animation:current .85s linear infinite;animation-play-state:running;filter:drop-shadow(0 0 5px rgba(245,184,61,.9))}
 @keyframes current{to{stroke-dashoffset:-72}}
 .stage .plate{fill:rgba(148,197,255,.06);stroke:rgba(148,197,255,.18)}
 .stage .contact{fill:#c9dcee}
-.stage .blade{stroke:#eaf3fd;stroke-width:5;stroke-linecap:round;transform-box:view-box;transform-origin:452px 62px;transform:rotate(-34deg);transition:transform .32s cubic-bezier(.5,1.6,.4,1)}
-body.powered .stage .blade{transform:rotate(0deg)}
-.stage .knob{fill:var(--bright);transform-box:view-box;transform-origin:452px 62px;transform:rotate(-34deg);transition:transform .32s cubic-bezier(.5,1.6,.4,1)}
-body.powered .stage .knob{transform:rotate(0deg)}
+.stage .blade{stroke:#eaf3fd;stroke-width:5;stroke-linecap:round;transform-box:view-box;transition:transform .34s cubic-bezier(.5,1.6,.4,1)}
+.stage .knob{fill:var(--bright);transform-box:view-box;transition:transform .34s cubic-bezier(.5,1.6,.4,1),fill .4s}
+body.powered .stage .knob{fill:var(--amber)}
+.stage .blade-a,.stage .knob-a{transform-origin:112px 120px}
+.stage[data-a="1"] .blade-a,.stage[data-a="1"] .knob-a{transform:rotate(67.4deg)}
+.stage .blade-b,.stage .knob-b{transform-origin:548px 120px}
+.stage[data-b="1"] .blade-b,.stage[data-b="1"] .knob-b{transform:rotate(-67.4deg)}
 .stage .socket{fill:#22395a;stroke:#33506f}
 .stage .bulb-glass{fill:rgba(201,220,238,.07);stroke:#5b7b9e;stroke-width:2.5;transition:fill .5s,stroke .5s}
 body.powered .stage .bulb-glass{fill:rgba(245,184,61,.16);stroke:var(--amber)}
@@ -104,8 +109,11 @@ body.powered .stage .glow{opacity:1}
 body.powered .stage .rays{opacity:.9}
 .stage .batt{stroke:#c9dcee;stroke-width:4;stroke-linecap:round}
 .stage .lbl{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;fill:#7e9dbd;text-transform:uppercase}
-.switch-btn{position:absolute;left:76%;top:2%;width:22%;height:44%;background:none;border:0;cursor:pointer;border-radius:16px;padding:0}
-.switch-btn::after{content:"";position:absolute;inset:6% 14%;border:1.5px dashed rgba(34,211,238,.55);border-radius:14px;animation:hint 2.2s ease-in-out infinite}
+.stage .lbl-sm{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;fill:#7e9dbd;text-transform:uppercase}
+.switch-btn{position:absolute;top:15.5%;width:16.5%;height:35%;background:none;border:0;cursor:pointer;border-radius:16px;padding:0}
+.sw-a-btn{left:12.4%}
+.sw-b-btn{left:71.2%}
+.switch-btn::after{content:"";position:absolute;inset:4% 8%;border:1.5px dashed rgba(34,211,238,.55);border-radius:14px;animation:hint 2.2s ease-in-out infinite}
 body.touched .switch-btn::after{display:none}
 .switch-btn:hover::after{border-color:var(--bright)}
 @keyframes hint{0%,100%{opacity:.35}50%{opacity:1}}
@@ -168,46 +176,73 @@ body.touched .switch-btn::after{display:none}
 .sys-value{font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;fill:#fff}
 .sys-small{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;fill:#b9cfe6;text-transform:uppercase}
 .sys-terminal{fill:#c9dcee}.sys-rail{stroke:#5b7b9e;stroke-width:5;stroke-linecap:round}
-/* Relay automation sequence */
-.phase-control{animation:signalFlow .9s linear infinite,controlPhase 6s ease-in-out infinite}
-.phase-load{animation:signalFlow .9s linear infinite,loadPhase 6s ease-in-out infinite}
-@keyframes controlPhase{0%,14%{opacity:.12}26%,82%{opacity:1}92%,100%{opacity:.12}}
-@keyframes loadPhase{0%,36%{opacity:0}46%,82%{opacity:1}92%,100%{opacity:0}}
-.thermostat-call{fill:#3d5a7a;animation:thermostatCall 6s ease-in-out infinite}
-@keyframes thermostatCall{0%,14%{fill:#3d5a7a}26%,82%{fill:var(--amber);filter:drop-shadow(0 0 7px rgba(245,184,61,.95))}92%,100%{fill:#3d5a7a}}
-.relay-coil{fill:none;stroke:#5b7b9e;stroke-width:3.2;stroke-linecap:round;animation:coilGlow 6s ease-in-out infinite}
-@keyframes coilGlow{0%,22%{stroke:#5b7b9e}34%,82%{stroke:var(--amber);filter:drop-shadow(0 0 6px rgba(245,184,61,.9))}92%,100%{stroke:#5b7b9e}}
-.relay-led{fill:#3d5a7a;animation:relayLed 6s ease-in-out infinite}
-@keyframes relayLed{0%,24%{fill:#3d5a7a}36%,82%{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}92%,100%{fill:#3d5a7a}}
-.relay-armature{fill:#8fb3d9;animation:armaturePull 6s ease-in-out infinite}
-@keyframes armaturePull{0%,26%{transform:translateY(0)}38%,82%{transform:translateY(5px)}92%,100%{transform:translateY(0)}}
-.relay-contact{stroke:#eaf3fd;stroke-width:5;stroke-linecap:round;transform-box:fill-box;transform-origin:left center;animation:relayContact 6s cubic-bezier(.5,1.5,.4,1) infinite}
-@keyframes relayContact{0%,28%{transform:rotate(-25deg)}40%,82%{transform:rotate(0deg)}92%,100%{transform:rotate(-25deg)}}
-.fan-ring{fill:rgba(148,197,255,.06);stroke:#5b7b9e;stroke-width:2}
-.fan-blades{fill:rgba(34,211,238,.2);stroke:var(--bright);stroke-width:2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:fanRun 6s linear infinite}
-@keyframes fanRun{0%,38%{transform:rotate(0deg)}82%,100%{transform:rotate(1080deg)}}
-.heat-wave{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;opacity:0;animation:heatWave 6s ease-in-out infinite}
-@keyframes heatWave{0%,40%{opacity:0;transform:translateY(5px)}52%,78%{opacity:.95;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(-4px)}}
-/* Door access sequence */
-.door-panel .door-anim{animation-delay:-2.2s}
-.phase-access{animation:signalFlow .9s linear infinite,accessPhase 6s ease-in-out infinite}
-@keyframes accessPhase{0%,20%{opacity:.1}32%,80%{opacity:1}92%,100%{opacity:.1}}
-.access-card{transform-box:fill-box;transform-origin:center;animation:cardTap 6s ease-in-out infinite}
-@keyframes cardTap{0%,12%{transform:translate(0,0) rotate(-6deg)}26%,62%{transform:translate(34px,-20px) rotate(0deg)}80%,100%{transform:translate(0,0) rotate(-6deg)}}
-.rfid-wave{fill:none;stroke:var(--bright);stroke-width:3;stroke-linecap:round;opacity:0;animation:rfidWave 6s ease-in-out infinite}
-@keyframes rfidWave{0%,16%{opacity:0}26%,44%{opacity:1}58%,100%{opacity:0}}
-.reader-led{fill:#f87171;animation:readerLed 6s ease-in-out infinite}
-@keyframes readerLed{0%,24%{fill:#f87171;filter:drop-shadow(0 0 6px rgba(248,113,113,.8))}34%,80%{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}92%,100%{fill:#f87171}}
-.controller-led{fill:#3d5a7a;animation:controllerLed 6s ease-in-out infinite}
-@keyframes controllerLed{0%,28%{fill:#3d5a7a}40%,80%{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}92%,100%{fill:#3d5a7a}}
-.granted-check{fill:none;stroke:#34d399;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;animation:grantedCheck 6s ease-in-out infinite}
-@keyframes grantedCheck{0%,34%{stroke-dashoffset:42;opacity:0}46%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:42;opacity:0}}
-.lock-bolt{fill:#f5b83d;animation:lockBolt 6s ease-in-out infinite}
-@keyframes lockBolt{0%,40%{transform:translateX(0)}52%,80%{transform:translateX(-18px)}92%,100%{transform:translateX(0)}}
-.door-light{fill:rgba(52,211,153,.16);opacity:0;animation:doorLight 6s ease-in-out infinite}
-@keyframes doorLight{0%,42%{opacity:0}56%,80%{opacity:1}92%,100%{opacity:0}}
-.door-leaf{transform-box:fill-box;transform-origin:left center;animation:doorOpen 6s ease-in-out infinite}
-@keyframes doorOpen{0%,42%{transform:scaleX(1) skewY(0deg)}58%,80%{transform:scaleX(.54) skewY(-5deg)}94%,100%{transform:scaleX(1) skewY(0deg)}}
+/* Interactive panel controls */
+.panel-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.ctl-btn{font:inherit;font-weight:700;font-size:.88rem;color:#eaf3fd;background:rgba(148,197,255,.08);border:1px solid rgba(148,197,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.ctl-btn:hover{border-color:var(--bright);color:#fff}
+.ctl-btn:active{transform:translateY(1px)}
+.ctl-fwd.active,.ctl-valid.active{background:#34d399;border-color:#34d399;color:#04150c}
+.ctl-rev.active{background:var(--amber);border-color:var(--amber);color:#1a1002}
+.ctl-stop.active,.ctl-wrong.active{background:#f87171;border-color:#f87171;color:#1c0505}
+.panel-status{flex-basis:100%;margin:2px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#8fb3d9;line-height:1.7}
+.auto-badge.manual{color:#fde68a;border-color:rgba(245,184,61,.45)}
+.auto-badge.manual i{background:var(--amber);box-shadow:0 0 10px rgba(245,184,61,.9);animation:none}
+/* Motor forward / reverse */
+.motor-panel .sig-k1,.motor-panel .sig-k2{opacity:0;transition:opacity .4s}
+.motor-panel[data-state="forward"] .sig-k1{opacity:1}
+.motor-panel[data-state="reverse"] .sig-k2{opacity:1}
+.power-path{fill:none;stroke:#33506f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.motor-panel[data-state="forward"] .power-k1,.motor-panel[data-state="reverse"] .power-k2{stroke:var(--amber);stroke-dasharray:2 14;animation:signalFlow .8s linear infinite;filter:drop-shadow(0 0 4px rgba(245,184,61,.8))}
+.pb{stroke-width:2;transition:fill .3s,filter .3s}
+.pb-fwd{fill:#14532d;stroke:#34d399}
+.pb-rev{fill:#713f12;stroke:var(--amber)}
+.pb-stop{fill:#7f1d1d;stroke:#f87171}
+.motor-panel[data-state="forward"] .pb-fwd{fill:#34d399;filter:drop-shadow(0 0 9px rgba(52,211,153,.95))}
+.motor-panel[data-state="reverse"] .pb-rev{fill:var(--amber);filter:drop-shadow(0 0 9px rgba(245,184,61,.95))}
+.motor-panel[data-state="stopped"] .pb-stop{fill:#f87171;filter:drop-shadow(0 0 8px rgba(248,113,113,.8))}
+.contactor-blade{stroke:#eaf3fd;stroke-width:5;stroke-linecap:round;transform-box:fill-box;transform-origin:left center;transform:rotate(-24deg);transition:transform .3s cubic-bezier(.5,1.5,.4,1)}
+.motor-panel[data-state="forward"] .blade-k1{transform:rotate(0deg)}
+.motor-panel[data-state="reverse"] .blade-k2{transform:rotate(0deg)}
+.contactor-coil{fill:none;stroke:#5b7b9e;stroke-width:3;stroke-linecap:round;transition:stroke .35s,filter .35s}
+.motor-panel[data-state="forward"] .coil-k1,.motor-panel[data-state="reverse"] .coil-k2{stroke:var(--amber);filter:drop-shadow(0 0 6px rgba(245,184,61,.9))}
+.contactor-led{fill:#3d5a7a;transition:fill .3s,filter .3s}
+.motor-panel[data-state="forward"] .led-k1{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}
+.motor-panel[data-state="reverse"] .led-k2{fill:var(--amber);filter:drop-shadow(0 0 8px rgba(245,184,61,.95))}
+.motor-ring{fill:rgba(148,197,255,.06);stroke:#5b7b9e;stroke-width:2}
+.rotor{fill:rgba(34,211,238,.2);stroke:var(--bright);stroke-width:2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:rotorSpin 1.15s linear infinite;animation-play-state:paused}
+@keyframes rotorSpin{to{transform:rotate(360deg)}}
+.motor-panel[data-state="forward"] .rotor{animation-play-state:running}
+.motor-panel[data-state="reverse"] .rotor{animation-play-state:running;animation-direction:reverse}
+.dir-arrow{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .4s;transform-box:view-box;transform-origin:438px 140px}
+.motor-panel[data-state="forward"] .dir-arrow{opacity:1;stroke:#34d399;filter:drop-shadow(0 0 6px rgba(52,211,153,.8))}
+.motor-panel[data-state="reverse"] .dir-arrow{opacity:1;stroke:var(--amber);transform:scaleX(-1);filter:drop-shadow(0 0 6px rgba(245,184,61,.8))}
+/* Door access: granted / denied */
+.door-panel .sig-access{opacity:.1;transition:opacity .45s}
+.door-panel[data-state="granted"] .sig-access{opacity:1}
+.access-card{transform-box:fill-box;transform-origin:center;transform:rotate(-6deg);transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.door-panel[data-state="granted"] .access-card,.door-panel[data-state="denied"] .access-card{transform:translate(34px,-20px) rotate(0deg)}
+.rfid-wave{fill:none;stroke:var(--bright);stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .4s .25s}
+.door-panel[data-state="granted"] .rfid-wave,.door-panel[data-state="denied"] .rfid-wave{opacity:1}
+.reader-led{fill:#f87171;transition:fill .3s,filter .3s}
+.door-panel[data-state="granted"] .reader-led{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}
+.reader-ring{fill:none;stroke:#f87171;stroke-width:2.5;opacity:0}
+.door-panel[data-state="denied"] .reader-ring{animation:ringPulse .7s ease-in-out infinite alternate}
+@keyframes ringPulse{from{opacity:.15}to{opacity:.95}}
+.controller-led{fill:#3d5a7a;transition:fill .3s,filter .3s}
+.door-panel[data-state="granted"] .controller-led{fill:#34d399;filter:drop-shadow(0 0 8px rgba(52,211,153,.95))}
+.door-panel[data-state="denied"] .controller-led{fill:#f87171;filter:drop-shadow(0 0 8px rgba(248,113,113,.95))}
+.granted-check{fill:none;stroke:#34d399;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;opacity:0;transition:stroke-dashoffset .3s ease,opacity .15s ease}
+.door-panel[data-state="granted"] .granted-check{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .45s ease .25s,opacity .2s ease .25s}
+.denied-x{fill:none;stroke:#f87171;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .15s ease}
+.door-panel[data-state="denied"] .denied-x{opacity:1;transition:opacity .25s ease .25s;filter:drop-shadow(0 0 6px rgba(248,113,113,.8))}
+.lock-bolt{fill:#f5b83d;transition:transform .35s ease}
+.door-panel[data-state="granted"] .lock-bolt{transform:translateX(-18px);transition:transform .45s ease .35s}
+.door-light{fill:rgba(52,211,153,.16);opacity:0;transition:opacity .35s ease}
+.door-panel[data-state="granted"] .door-light{opacity:1;transition:opacity .5s ease .4s}
+.door-leaf{transform-box:fill-box;transform-origin:left center;transition:transform .5s ease}
+.door-panel[data-state="granted"] .door-leaf{transform:scaleX(.54) skewY(-5deg);transition:transform .7s ease .4s}
+.door-panel[data-state="denied"] .door-leaf{animation:doorShake .45s ease .3s}
+@keyframes doorShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-2px)}}
 body.motion-paused .traces .flow,body.motion-paused .stage .current,body.motion-paused .system-svg *,body.motion-paused .auto-badge i{animation-play-state:paused!important}
 @media (max-width:860px){.system-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.systems-head{align-items:flex-start;flex-wrap:wrap}.motion-toggle{margin-left:0}.system-panel{padding:22px 18px}.system-flow{line-height:1.8}}
@@ -312,45 +347,57 @@ footer{border-top:1px solid var(--line)}
 <figcaption><span>Cluj-Napoca, RO</span><span>ainolmiah.com</span></figcaption></figure>
 </div>
 
-<div class="circuit" aria-label="Interactive circuit demo">
+<div class="circuit" aria-label="Interactive two-way switching circuit demo">
 <div class="circuit-copy">
-<p class="kicker">Live circuit</p>
-<h2>Flip the switch.</h2>
-<p>Supply, switch, lamp — one simple loop. It powers up automatically on desktop and mobile; press the switch or the button to turn it off and on again.</p>
-<div class="circuit-controls"><button class="lamp-toggle" id="lampToggle" type="button" aria-pressed="false">Turn lamp on</button>
-<p class="circuit-status"><span class="lamp-dot" aria-hidden="true"></span><span id="circuitStatus">Switch open — no current</span></p></div>
+<p class="kicker">Live circuit · two-way</p>
+<h2>Flip either switch.</h2>
+<p>A staircase circuit: two switches, two traveler wires, one lamp. Flip Switch&nbsp;A or Switch&nbsp;B — whenever both blades land on the same traveler, the lamp lights. That is how one light is controlled from two places.</p>
+<div class="circuit-controls"><button class="lamp-toggle" id="flipA" type="button">Flip Switch A</button>
+<button class="lamp-toggle" id="flipB" type="button">Flip Switch B</button>
+<p class="circuit-status"><span class="lamp-dot" aria-hidden="true"></span><span id="circuitStatus" aria-live="polite">A on traveler 1, B on traveler 2 — circuit open</span></p></div>
 </div>
-<div class="stage">
-<svg viewBox="0 0 560 262" aria-hidden="true">
+<div class="stage" id="stage" data-a="0" data-b="1">
+<svg viewBox="0 0 660 360" aria-hidden="true">
 <defs><radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
 <stop offset="0%" stop-color="#f5b83d" stop-opacity=".55"/><stop offset="55%" stop-color="#f5b83d" stop-opacity=".18"/><stop offset="100%" stop-color="#f5b83d" stop-opacity="0"/>
 </radialGradient></defs>
-<circle class="glow" cx="280" cy="128" r="105" fill="url(#lampGlow)"/>
-<path class="wire" d="M70 196 V62 H254"/>
-<path class="wire" d="M306 62 H452"/>
-<path class="wire" d="M492 62 V212 H70 V196"/>
-<path class="current" d="M70 196 V62 H254"/>
-<path class="current" d="M306 62 H492 V212 H70"/>
-<line class="batt" x1="48" y1="196" x2="92" y2="196"/>
-<line class="batt" x1="58" y1="212" x2="82" y2="212" stroke-width="7"/>
-<text class="lbl" x="34" y="238">Supply</text>
-<rect class="socket" x="254" y="48" width="52" height="28" rx="5"/>
-<line class="wire" x1="262" y1="57" x2="298" y2="57"/><line class="wire" x1="262" y1="67" x2="298" y2="67"/>
-<circle class="bulb-glass" cx="280" cy="128" r="42"/>
-<path class="filament" d="M264 92 L272 118 L280 102 L288 118 L296 92"/>
+<circle class="glow" cx="330" cy="246" r="102" fill="url(#lampGlow)"/>
+<path class="wire" d="M56 310 V258 M56 242 V120 H112"/>
+<path class="wire trav trav-1" d="M160 88 H500"/>
+<path class="wire trav trav-2" d="M160 152 H500"/>
+<path class="wire" d="M548 120 H612 V310 H56"/>
+<path class="current" id="currentPath" d="M56 258 V120 H112 L160 88 H500 L548 120 H612 V310 H56 V258"/>
+<line class="batt" x1="34" y1="242" x2="78" y2="242"/>
+<line class="batt" x1="44" y1="258" x2="68" y2="258" stroke-width="7"/>
+<text class="lbl" x="56" y="342" text-anchor="middle">Supply</text>
+<text class="lbl" x="38" y="116" text-anchor="end">L</text>
+<text class="lbl" x="130" y="296">N</text>
+<rect class="plate" x="86" y="62" width="100" height="116" rx="16"/>
+<rect class="plate" x="474" y="62" width="100" height="116" rx="16"/>
+<circle class="contact" cx="112" cy="120" r="6"/><circle class="contact" cx="160" cy="88" r="6"/><circle class="contact" cx="160" cy="152" r="6"/>
+<circle class="contact" cx="500" cy="88" r="6"/><circle class="contact" cx="500" cy="152" r="6"/><circle class="contact" cx="548" cy="120" r="6"/>
+<line class="blade blade-a" x1="112" y1="120" x2="160" y2="88"/>
+<circle class="knob knob-a" cx="160" cy="88" r="9"/>
+<line class="blade blade-b" x1="548" y1="120" x2="500" y2="88"/>
+<circle class="knob knob-b" cx="500" cy="88" r="9"/>
+<text class="lbl-sm" x="112" y="146" text-anchor="middle">COM</text>
+<text class="lbl-sm" x="548" y="146" text-anchor="middle">COM</text>
+<text class="lbl" x="136" y="204" text-anchor="middle">Switch A</text>
+<text class="lbl" x="524" y="204" text-anchor="middle">Switch B</text>
+<text class="lbl" x="330" y="72" text-anchor="middle">Traveler 1</text>
+<text class="lbl" x="330" y="178" text-anchor="middle">Traveler 2</text>
+<rect class="socket" x="306" y="290" width="48" height="34" rx="5"/>
+<circle class="bulb-glass" cx="330" cy="246" r="44"/>
+<path class="filament" d="M314 280 L322 252 L330 266 L338 252 L346 280"/>
 <g class="rays">
-<line x1="280" y1="196" x2="280" y2="214"/><line x1="222" y1="176" x2="210" y2="190"/>
-<line x1="338" y1="176" x2="350" y2="190"/><line x1="206" y1="128" x2="188" y2="128"/>
-<line x1="354" y1="128" x2="372" y2="128"/>
+<line x1="272" y1="246" x2="252" y2="246"/><line x1="388" y1="246" x2="408" y2="246"/>
+<line x1="289" y1="205" x2="275" y2="191"/><line x1="371" y1="205" x2="385" y2="191"/>
+<line x1="289" y1="287" x2="277" y2="299"/><line x1="371" y1="287" x2="383" y2="299"/>
 </g>
-<text class="lbl" x="258" y="240">Lamp</text>
-<rect class="plate" x="430" y="18" width="92" height="92" rx="14"/>
-<circle class="contact" cx="452" cy="62" r="6"/><circle class="contact" cx="492" cy="62" r="6"/>
-<line class="blade" x1="452" y1="62" x2="492" y2="62"/>
-<circle class="knob" cx="492" cy="62" r="9"/>
-<text class="lbl" x="446" y="132">Switch</text>
+<text class="lbl" x="330" y="348" text-anchor="middle">Lamp</text>
 </svg>
-<button class="switch-btn" id="switchBtn" type="button" aria-pressed="false" aria-label="Flip the switch to turn the lamp on"></button>
+<button class="switch-btn sw-a-btn" id="switchA" type="button" aria-label="Switch A is on traveler 1 — flip it to traveler 2"></button>
+<button class="switch-btn sw-b-btn" id="switchB" type="button" aria-label="Switch B is on traveler 2 — flip it to traveler 1"></button>
 </div>
 </div>
 </div></section>
@@ -385,66 +432,75 @@ footer{border-top:1px solid var(--line)}
 
 <div class="systems" aria-labelledby="systems-h">
 <div class="systems-head"><div><h3 id="systems-h">Circuits in motion</h3>
-<p>Two small systems I wire on site, drawn as live schematics. Both run automatically — watch the signal travel from input to load.</p></div>
+<p>Two small systems I wire on site, drawn as live schematics. Both run a demo on their own — press the buttons to take over.</p></div>
 <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">Pause motion</button></div>
 
 <div class="system-grid">
-<article class="system-panel relay-panel">
-<div class="system-top"><p class="system-kicker">01 · Automation</p><span class="auto-badge"><i aria-hidden="true"></i>Auto cycle</span></div>
-<h4>Relay automation</h4>
-<p>A thermostat call energises the relay coil. The contact snaps shut, supply reaches the fan coil, and the load starts running.</p>
-<svg class="system-svg" viewBox="0 0 520 300" role="img" aria-label="Animated relay automation circuit: thermostat energises a relay coil, the contact closes and a fan coil runs">
-<path class="sys-wire" d="M132 104 H238 M238 158 H132"/>
-<path class="sys-wire" d="M222 238 V78 M292 78 H390 M442 174 V238 H222"/>
-<path class="sys-signal phase-control" d="M132 104 H238 M238 158 H132"/>
-<path class="sys-signal amber phase-load" d="M222 238 V78 H390 M442 174 V238 H222"/>
-<rect class="sys-box" x="26" y="58" width="106" height="116" rx="14"/>
-<rect class="sys-screen" x="46" y="80" width="66" height="44" rx="8"/>
-<text class="sys-value" x="79" y="109" text-anchor="middle">21.5°</text>
-<circle class="thermostat-call" cx="112" cy="146" r="6"/>
-<text class="sys-small" x="46" y="151">Call</text>
-<text class="sys-label" x="79" y="198" text-anchor="middle">Thermostat</text>
-<rect class="sys-box-soft" x="188" y="38" width="154" height="178" rx="16"/>
-<line class="sys-rail" x1="204" y1="54" x2="326" y2="54"/>
-<circle class="sys-terminal" cx="222" cy="78" r="6"/><circle class="sys-terminal" cx="292" cy="78" r="6"/>
-<line class="relay-contact" x1="222" y1="78" x2="292" y2="78"/>
-<rect class="sys-box" x="238" y="104" width="82" height="76" rx="10"/>
-<rect class="relay-armature" x="252" y="118" width="54" height="8" rx="4"/>
-<path class="relay-coil" d="M252 150 a9 12 0 1 1 18 0 a9 12 0 1 1 18 0 a9 12 0 1 1 18 0"/>
-<circle class="relay-led" cx="304" cy="166" r="6"/>
-<text class="sys-small" x="250" y="171">K1</text>
-<text class="sys-label" x="265" y="240" text-anchor="middle">Relay</text>
-<rect class="sys-box" x="390" y="58" width="104" height="116" rx="14"/>
-<circle class="fan-ring" cx="442" cy="104" r="34"/>
-<g class="fan-blades">
-<path d="M442 104 C430 88 430 72 442 68 C454 72 454 88 442 104"/>
-<path d="M442 104 C430 88 430 72 442 68 C454 72 454 88 442 104" transform="rotate(120 442 104)"/>
-<path d="M442 104 C430 88 430 72 442 68 C454 72 454 88 442 104" transform="rotate(240 442 104)"/>
+<article class="system-panel motor-panel" id="motorPanel" data-state="stopped">
+<div class="system-top"><p class="system-kicker">01 · Automation</p><span class="auto-badge" id="motorBadge"><i aria-hidden="true"></i>Auto demo</span></div>
+<h4>Motor forward / reverse</h4>
+<p>Two contactors, one motor. <b>Forward</b> pulls in K1; <b>Reverse</b> pulls in K2 and swaps two phases, so the motor spins the other way. They are interlocked — never on together.</p>
+<svg class="system-svg" viewBox="0 0 520 300" role="img" aria-label="Interactive motor reversing circuit: forward button energises contactor K1 and the motor runs clockwise, reverse button energises K2, swaps two phases and the motor runs anticlockwise">
+<path class="sys-wire" d="M132 92 H186 M132 140 H158 V208 H186"/>
+<path class="sys-signal sig-k1" d="M132 92 H186"/>
+<path class="sys-signal amber sig-k2" d="M132 140 H158 V208 H186"/>
+<path class="power-path power-k1" d="M278 72 H338 V112 H378 M278 96 H356 V168 H378"/>
+<path class="power-path power-k2" d="M278 192 L378 168 M278 224 L378 112"/>
+<text class="sys-small" x="340" y="58" text-anchor="middle">Phases straight</text>
+<text class="sys-small" x="332" y="254" text-anchor="middle">Phases swapped</text>
+<text class="sys-label" x="78" y="40" text-anchor="middle">Control</text>
+<rect class="sys-box" x="24" y="52" width="108" height="176" rx="14"/>
+<circle class="pb pb-fwd" cx="54" cy="92" r="13"/><text class="sys-small" x="76" y="97">FWD</text>
+<circle class="pb pb-rev" cx="54" cy="140" r="13"/><text class="sys-small" x="76" y="145">REV</text>
+<circle class="pb pb-stop" cx="54" cy="188" r="13"/><text class="sys-small" x="76" y="193">STOP</text>
+<rect class="sys-box" x="186" y="40" width="92" height="104" rx="14"/>
+<text class="sys-small" x="232" y="62" text-anchor="middle">K1 · FWD</text>
+<circle class="sys-terminal" cx="206" cy="84" r="5"/><circle class="sys-terminal" cx="258" cy="84" r="5"/>
+<line class="contactor-blade blade-k1" x1="206" y1="84" x2="258" y2="84"/>
+<path class="contactor-coil coil-k1" d="M206 118 a6.5 9 0 1 1 13 0 a6.5 9 0 1 1 13 0 a6.5 9 0 1 1 13 0"/>
+<circle class="contactor-led led-k1" cx="262" cy="120" r="5"/>
+<rect class="sys-box" x="186" y="156" width="92" height="104" rx="14"/>
+<text class="sys-small" x="232" y="178" text-anchor="middle">K2 · REV</text>
+<circle class="sys-terminal" cx="206" cy="200" r="5"/><circle class="sys-terminal" cx="258" cy="200" r="5"/>
+<line class="contactor-blade blade-k2" x1="206" y1="200" x2="258" y2="200"/>
+<path class="contactor-coil coil-k2" d="M206 234 a6.5 9 0 1 1 13 0 a6.5 9 0 1 1 13 0 a6.5 9 0 1 1 13 0"/>
+<circle class="contactor-led led-k2" cx="262" cy="236" r="5"/>
+<circle class="motor-ring" cx="438" cy="140" r="60"/>
+<g class="rotor">
+<path d="M438 140 C424 120 424 98 438 92 C452 98 452 120 438 140"/>
+<path d="M438 140 C424 120 424 98 438 92 C452 98 452 120 438 140" transform="rotate(120 438 140)"/>
+<path d="M438 140 C424 120 424 98 438 92 C452 98 452 120 438 140" transform="rotate(240 438 140)"/>
 </g>
-<circle class="sys-terminal" cx="442" cy="104" r="6"/>
-<path class="heat-wave" d="M418 164 c-6-8 6-12 0-20 M442 164 c-6-8 6-12 0-20 M466 164 c-6-8 6-12 0-20"/>
-<text class="sys-label" x="442" y="198" text-anchor="middle">Fan coil</text>
-<line class="sys-wire" x1="198" y1="238" x2="246" y2="238"/><line class="sys-wire" x1="208" y1="252" x2="236" y2="252"/>
-<text class="sys-label" x="222" y="282" text-anchor="middle">Supply</text>
+<circle class="sys-terminal" cx="438" cy="140" r="7"/>
+<path class="dir-arrow" d="M398 100 A56 56 0 0 1 478 100 M478 100 L464 98 M478 100 L474 86"/>
+<circle class="sys-terminal" cx="378" cy="112" r="5"/><circle class="sys-terminal" cx="378" cy="168" r="5"/>
+<text class="sys-label" x="438" y="230" text-anchor="middle">Motor</text>
 </svg>
-<p class="system-flow"><b>Thermostat</b> → coil → contact → <b>fan coil</b></p>
+<div class="panel-controls">
+<button class="ctl-btn ctl-fwd" id="motorFwd" type="button" aria-pressed="false">Forward ↻</button>
+<button class="ctl-btn ctl-stop" id="motorStop" type="button">Stop</button>
+<button class="ctl-btn ctl-rev" id="motorRev" type="button" aria-pressed="false">Reverse ↺</button>
+<p class="panel-status" id="motorStatus" aria-live="polite">Motor stopped — press Forward or Reverse</p>
+</div>
+<p class="system-flow"><b>Forward</b> → K1 → ↻ · <b>Reverse</b> → K2 swaps phases → ↺</p>
 </article>
 
-<article class="system-panel door-panel">
-<div class="system-top"><p class="system-kicker">02 · Security</p><span class="auto-badge"><i aria-hidden="true"></i>Auto cycle</span></div>
+<article class="system-panel door-panel" id="doorPanel" data-state="idle">
+<div class="system-top"><p class="system-kicker">02 · Security</p><span class="auto-badge" id="doorBadge"><i aria-hidden="true"></i>Auto demo</span></div>
 <h4>Door access control</h4>
-<p>A card is presented to the reader, the controller verifies it, the electric lock releases and the door opens.</p>
-<svg class="system-svg" viewBox="0 0 520 300" role="img" aria-label="Animated door access control circuit: card reader sends a signal to the controller, the electric lock releases and the door opens">
+<p>A card is presented to the reader, the controller verifies it, the electric lock releases and the door opens. Try it — tap a valid card, then try a wrong one.</p>
+<svg class="system-svg" viewBox="0 0 520 300" role="img" aria-label="Interactive door access control circuit: a valid card is granted, the electric lock releases and the door opens; a wrong card is denied and the door stays locked">
 <path class="sys-wire" d="M126 92 H210 M210 158 H126 M322 104 H390 V132 M322 158 H390 V176 M266 190 V222"/>
-<path class="sys-signal green phase-access door-anim" d="M126 92 H210 M210 158 H126 M322 104 H390 V132 M322 158 H390 V176"/>
+<path class="sys-signal green sig-access" d="M126 92 H210 M210 158 H126 M322 104 H390 V132 M322 158 H390 V176"/>
 <text class="sys-label" x="88" y="38" text-anchor="middle">Reader</text>
 <rect class="sys-box" x="50" y="54" width="76" height="122" rx="14"/>
 <circle cx="88" cy="98" r="5" fill="#22d3ee"/>
-<path class="rfid-wave door-anim" d="M72 82 a23 23 0 0 0 0 32 M104 82 a23 23 0 0 1 0 32"/>
-<path class="rfid-wave door-anim" d="M60 70 a40 40 0 0 0 0 56 M116 70 a40 40 0 0 1 0 56"/>
-<circle class="reader-led door-anim" cx="88" cy="148" r="7"/>
+<path class="rfid-wave" d="M72 82 a23 23 0 0 0 0 32 M104 82 a23 23 0 0 1 0 32"/>
+<path class="rfid-wave" d="M60 70 a40 40 0 0 0 0 56 M116 70 a40 40 0 0 1 0 56"/>
+<circle class="reader-ring" cx="88" cy="148" r="16"/>
+<circle class="reader-led" cx="88" cy="148" r="7"/>
 <text class="sys-small" x="88" y="168" text-anchor="middle">RFID</text>
-<g class="access-card door-anim">
+<g class="access-card">
 <rect x="8" y="196" width="96" height="58" rx="10" fill="#12365f" stroke="#22d3ee" stroke-width="1.6"/>
 <rect x="24" y="212" width="24" height="17" rx="3" fill="none" stroke="#f5b83d" stroke-width="2"/>
 <line x1="60" y1="216" x2="88" y2="216" stroke="#8fb3d9" stroke-width="3" stroke-linecap="round"/>
@@ -454,26 +510,33 @@ footer{border-top:1px solid var(--line)}
 <text class="sys-label" x="266" y="38" text-anchor="middle">Controller</text>
 <rect class="sys-box" x="210" y="54" width="112" height="136" rx="14"/>
 <rect class="sys-screen" x="230" y="76" width="72" height="48" rx="8"/>
-<path class="granted-check door-anim" d="M248 100 l12 12 l24-28"/>
-<circle cx="238" cy="148" r="6" fill="#3d5a7a"/><circle class="controller-led door-anim" cx="266" cy="148" r="6"/><circle cx="294" cy="148" r="6" fill="#3d5a7a"/>
+<path class="granted-check" d="M248 100 l12 12 l24-28"/>
+<path class="denied-x" d="M254 86 L278 110 M278 86 L254 110"/>
+<circle cx="238" cy="148" r="6" fill="#3d5a7a"/><circle class="controller-led" cx="266" cy="148" r="6"/><circle cx="294" cy="148" r="6" fill="#3d5a7a"/>
 <text class="sys-small" x="266" y="176" text-anchor="middle">Access</text>
 <rect class="sys-box-soft" x="210" y="222" width="112" height="36" rx="9"/>
 <text class="sys-small" x="266" y="245" text-anchor="middle">12V PSU</text>
 <text class="sys-label" x="434" y="22" text-anchor="middle">Door</text>
 <rect class="sys-box-soft" x="382" y="34" width="104" height="224" rx="8"/>
-<rect class="door-light door-anim" x="390" y="42" width="88" height="208"/>
-<g class="door-leaf door-anim">
+<rect class="door-light" x="390" y="42" width="88" height="208"/>
+<g class="door-leaf">
 <rect x="390" y="42" width="88" height="208" fill="#102743" stroke="rgba(148,197,255,.45)" stroke-width="1.6"/>
 <rect x="406" y="62" width="56" height="72" rx="5" fill="rgba(34,211,238,.1)" stroke="rgba(148,197,255,.35)"/>
 <circle cx="462" cy="146" r="6" fill="#c9dcee"/>
 <line x1="438" y1="146" x2="462" y2="146" stroke="#c9dcee" stroke-width="4" stroke-linecap="round"/>
 </g>
 <rect x="470" y="116" width="24" height="44" rx="5" fill="#22395a" stroke="#33506f"/>
-<rect class="lock-bolt door-anim" x="452" y="132" width="26" height="10" rx="3"/>
+<rect class="lock-bolt" x="452" y="132" width="26" height="10" rx="3"/>
 <text class="sys-label" x="434" y="284" text-anchor="middle">Electric lock</text>
 </svg>
-<p class="system-flow"><b>Card</b> → reader → controller → lock → <b>door open</b></p>
+<div class="panel-controls">
+<button class="ctl-btn ctl-valid" id="doorValid" type="button">Tap valid card</button>
+<button class="ctl-btn ctl-wrong" id="doorWrong" type="button">Tap wrong card</button>
+<p class="panel-status" id="doorStatus" aria-live="polite">Door locked — tap a card</p>
+</div>
+<p class="system-flow"><b>Valid card</b> → granted → door open · <b>Wrong card</b> → denied</p>
 </article>
+</div>
 </div>
 </div>
 </div></section>
@@ -587,31 +650,121 @@ document.getElementById('year').textContent=new Date().getFullYear();
 var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 menuBtn.addEventListener('click',function(){var open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open?'true':'false');menuBtn.textContent=open?'✕':'☰';});
 navLinks.addEventListener('click',function(e){if(e.target.tagName==='A'){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}});
-var switchBtn=document.getElementById('switchBtn'),lampToggle=document.getElementById('lampToggle'),circuitStatus=document.getElementById('circuitStatus'),lampTouched=false;
-function setLamp(on){
+var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Two-way switching: lamp on when both blades select the same traveler */
+var stage=document.getElementById('stage'),switchA=document.getElementById('switchA'),switchB=document.getElementById('switchB'),
+flipA=document.getElementById('flipA'),flipB=document.getElementById('flipB'),
+circuitStatus=document.getElementById('circuitStatus'),currentPath=document.getElementById('currentPath'),
+swA=0,swB=1,lampTouched=false;
+function renderLamp(){
+  var on=swA===swB,y=swA===0?88:152;
+  stage.setAttribute('data-a',swA);stage.setAttribute('data-b',swB);
   document.body.classList.toggle('powered',on);
-  switchBtn.setAttribute('aria-pressed',on?'true':'false');
-  switchBtn.setAttribute('aria-label',on?'Flip the switch to turn the lamp off':'Flip the switch to turn the lamp on');
-  lampToggle.setAttribute('aria-pressed',on?'true':'false');
-  lampToggle.textContent=on?'Turn lamp off':'Turn lamp on';
-  circuitStatus.textContent=on?'Switch closed — lamp on':'Switch open — no current';
+  currentPath.setAttribute('d','M56 258 V120 H112 L160 '+y+' H500 L548 120 H612 V310 H56 V258');
+  switchA.setAttribute('aria-label','Switch A is on traveler '+(swA+1)+' — flip it to traveler '+(2-swA));
+  switchB.setAttribute('aria-label','Switch B is on traveler '+(swB+1)+' — flip it to traveler '+(2-swB));
+  circuitStatus.textContent=on
+    ?'Both on traveler '+(swA+1)+' — lamp on'
+    :'A on traveler '+(swA+1)+', B on traveler '+(swB+1)+' — circuit open';
 }
-function toggleLamp(){
-  lampTouched=true;
-  document.body.classList.add('touched');
-  setLamp(!document.body.classList.contains('powered'));
+function flipSwitch(which,manual){
+  if(manual){lampTouched=true;document.body.classList.add('touched');}
+  if(which==='a'){swA=1-swA;}else{swB=1-swB;}
+  renderLamp();
 }
-switchBtn.addEventListener('click',toggleLamp);
-lampToggle.addEventListener('click',toggleLamp);
-window.setTimeout(function(){
-  if(!lampTouched){document.body.classList.add('touched');setLamp(true);}
-},650);
-var motionToggle=document.getElementById('motionToggle');
+switchA.addEventListener('click',function(){flipSwitch('a',true);});
+switchB.addEventListener('click',function(){flipSwitch('b',true);});
+flipA.addEventListener('click',function(){flipSwitch('a',true);});
+flipB.addEventListener('click',function(){flipSwitch('b',true);});
+renderLamp();
+window.setTimeout(function(){if(!lampTouched){document.body.classList.add('touched');flipSwitch('b',false);}},750);
+/* Motion pause shared by the auto demos */
+var motionToggle=document.getElementById('motionToggle'),motionPaused=false;
 motionToggle.addEventListener('click',function(){
-  var paused=document.body.classList.toggle('motion-paused');
-  motionToggle.setAttribute('aria-pressed',paused?'true':'false');
-  motionToggle.textContent=paused?'Play motion':'Pause motion';
+  motionPaused=document.body.classList.toggle('motion-paused');
+  motionToggle.setAttribute('aria-pressed',motionPaused?'true':'false');
+  motionToggle.textContent=motionPaused?'Play motion':'Pause motion';
 });
+function markManual(badge){badge.classList.add('manual');badge.innerHTML='<i aria-hidden="true"></i>Manual';}
+/* Motor forward / reverse with contactor interlock */
+var motorPanel=document.getElementById('motorPanel'),motorStatus=document.getElementById('motorStatus'),
+motorBadge=document.getElementById('motorBadge'),motorFwd=document.getElementById('motorFwd'),
+motorRev=document.getElementById('motorRev'),motorStop=document.getElementById('motorStop'),
+motorState='stopped',motorManual=false,motorAutoTimer=null,motorInterlockTimer=null,motorStep=0,
+motorSeq=[['forward',3000],['stopped',1000],['reverse',3000],['stopped',1000]];
+function renderMotor(msg){
+  motorPanel.setAttribute('data-state',motorState);
+  motorFwd.classList.toggle('active',motorState==='forward');
+  motorRev.classList.toggle('active',motorState==='reverse');
+  motorStop.classList.toggle('active',motorState==='stopped');
+  motorFwd.setAttribute('aria-pressed',motorState==='forward'?'true':'false');
+  motorRev.setAttribute('aria-pressed',motorState==='reverse'?'true':'false');
+  if(msg){motorStatus.textContent=msg;}
+}
+function engageMotor(dir){
+  motorState=dir;
+  renderMotor(dir==='forward'?'K1 in — motor running forward \u21bb':'K2 in — phases swapped, running reverse \u21ba');
+}
+function stopMotor(msg){
+  window.clearTimeout(motorInterlockTimer);
+  motorState='stopped';
+  renderMotor(msg||'Motor stopped — press Forward or Reverse');
+}
+function pressMotor(dir){
+  motorManual=true;markManual(motorBadge);window.clearTimeout(motorAutoTimer);
+  if(dir==='stopped'){stopMotor();return;}
+  if(motorState===dir){return;}
+  if(motorState!=='stopped'){
+    var from=motorState;
+    motorState='stopped';
+    renderMotor('Interlock — K'+(from==='forward'?'1':'2')+' drops out before reversing\u2026');
+    window.clearTimeout(motorInterlockTimer);
+    motorInterlockTimer=window.setTimeout(function(){engageMotor(dir);},650);
+    return;
+  }
+  engageMotor(dir);
+}
+motorFwd.addEventListener('click',function(){pressMotor('forward');});
+motorRev.addEventListener('click',function(){pressMotor('reverse');});
+motorStop.addEventListener('click',function(){pressMotor('stopped');});
+function autoMotor(){
+  if(motorManual||reducedMotion){return;}
+  if(motionPaused){motorAutoTimer=window.setTimeout(autoMotor,800);return;}
+  var step=motorSeq[motorStep%motorSeq.length];motorStep++;
+  if(step[0]==='stopped'){stopMotor('Motor stopped — interlock pause');}else{engageMotor(step[0]);}
+  motorAutoTimer=window.setTimeout(autoMotor,step[1]);
+}
+renderMotor();
+if(!reducedMotion){motorAutoTimer=window.setTimeout(autoMotor,900);}
+/* Door access: valid card granted, wrong card denied */
+var doorPanel=document.getElementById('doorPanel'),doorStatus=document.getElementById('doorStatus'),
+doorBadge=document.getElementById('doorBadge'),doorValid=document.getElementById('doorValid'),
+doorWrong=document.getElementById('doorWrong'),
+doorManual=false,doorTimer=null,doorAutoTimer=null,doorStep=0,doorSeq=[true,false];
+function tapDoor(valid,manual){
+  if(manual){doorManual=true;markManual(doorBadge);window.clearTimeout(doorAutoTimer);}
+  window.clearTimeout(doorTimer);
+  doorPanel.setAttribute('data-state',valid?'granted':'denied');
+  doorValid.classList.toggle('active',valid);
+  doorWrong.classList.toggle('active',!valid);
+  doorStatus.textContent=valid
+    ?'Access granted — lock released, door open'
+    :'Access denied — wrong card, door stays locked';
+  doorTimer=window.setTimeout(function(){
+    doorPanel.setAttribute('data-state','idle');
+    doorValid.classList.remove('active');doorWrong.classList.remove('active');
+    doorStatus.textContent='Door locked — tap a card';
+  },valid?2800:2200);
+}
+doorValid.addEventListener('click',function(){tapDoor(true,true);});
+doorWrong.addEventListener('click',function(){tapDoor(false,true);});
+function autoDoor(){
+  if(doorManual||reducedMotion){return;}
+  if(motionPaused){doorAutoTimer=window.setTimeout(autoDoor,800);return;}
+  tapDoor(doorSeq[doorStep%doorSeq.length],false);doorStep++;
+  doorAutoTimer=window.setTimeout(autoDoor,4600);
+}
+if(!reducedMotion){doorAutoTimer=window.setTimeout(autoDoor,1600);}
 var seeMoreBtn=document.getElementById('seeMoreProjects'),seeMoreLabel=document.getElementById('seeMoreLabel'),seeMoreCount=document.getElementById('seeMoreCount'),seeMoreNote=document.getElementById('seeMoreNote');
 var extraProjects=Array.prototype.slice.call(document.querySelectorAll('.extra-project'));
 seeMoreBtn.addEventListener('click',function(){
