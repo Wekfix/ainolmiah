@@ -447,6 +447,23 @@ footer{border-top:1px solid var(--line)}
 .amp-table tr.chosen td{background:rgba(34,211,238,.14);color:var(--ink)}
 .amp-table tr.chosen td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
 .amp-table .best{color:var(--cyan);font-weight:800}
+/* Quick reference under the calculator, filling the column beside the relay lab */
+.tools-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ref-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+.ref-table th{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+.ref-table th:first-child{text-align:left}
+.ref-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:600;white-space:nowrap}
+.ref-table td:first-child{text-align:left;font-weight:700;white-space:normal}
+.ref-table td em{font-style:normal;color:var(--cyan);font-weight:800}
+.ref h4{margin:16px 0 10px;font-size:1.02rem;font-weight:800}
+.ref-loads{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0;padding:0;list-style:none}
+.ref-loads li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.92rem;color:var(--muted)}
+.ref-loads b{color:var(--ink);white-space:nowrap}
+.ref-formulas{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.03em;line-height:1.9;color:var(--muted)}
+.sim-learn{margin:16px 0 0;border-top:1px solid rgba(148,197,255,.2);padding-top:14px;color:#b9cfe6;font-size:.92rem}
+.sim-learn b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8fb3d9;margin-bottom:6px;font-weight:500}
+.ref-formulas b{color:var(--ink);font-weight:500}
+.ref-note{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
 /* Relay lab: clear tap-to-play simulation */
 .sim-state{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .sim-chip{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8fb3d9;border:1px solid rgba(148,197,255,.3);border-radius:999px;padding:6px 11px}
@@ -813,11 +830,12 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="section tools-section" id="tools" aria-labelledby="tools-h"><div class="wrap">
-<div class="head"><span class="no">03</span><h2 id="tools-h">Electrical tools</h2><span class="rule" aria-hidden="true"></span><p>A working calculator, and a relay lab next to it — learn contactors by playing with them.</p></div>
+<div class="head"><span class="no">03</span><h2 id="tools-h">Electrical tools</h2><span class="rule" aria-hidden="true"></span><p>A working calculator with a quick reference, and a relay lab next to it — learn contactors by playing with them.</p></div>
 <div class="tools-grid">
 
+<div class="tools-col">
 <article class="tool-panel" aria-labelledby="calc-h">
-<p class="tool-kicker">Calculator · English</p>
+<p class="tool-kicker">Calculator</p>
 <h3 id="calc-h">Electrical calculator</h3>
 <p>Everyday site calculations — Ohm's law, cable size with the best ampere and breaker for every mm², motor current and energy cost. Results update as you type.</p>
 <div class="calc-tabs" role="tablist" aria-label="Calculator type">
@@ -886,6 +904,34 @@ footer{border-top:1px solid var(--line)}
 <div class="calc-result" aria-live="polite"><p class="big" id="eBig"></p><p class="detail" id="eDetail"></p><p class="formula">kWh = W × hours × days / 1000</p></div>
 </div>
 </article>
+
+<article class="tool-panel ref" aria-labelledby="ref-h">
+<p class="tool-kicker">At a glance</p>
+<h3 id="ref-h">Quick reference</h3>
+<p>The numbers I reach for on site — copper cable in conduit or wall, 230&nbsp;V single-phase.</p>
+<table class="ref-table">
+<thead><tr><th scope="col">Circuit</th><th scope="col">Cable · MCB</th><th scope="col">Up to</th></tr></thead>
+<tbody>
+<tr><td>Lighting</td><td><em>1.5 mm²</em> · 10 A</td><td>2.2 kW</td></tr>
+<tr><td>Sockets</td><td><em>2.5 mm²</em> · 16 A</td><td>3.5 kW</td></tr>
+<tr><td>Oven</td><td><em>4 mm²</em> · 25 A</td><td>5.5 kW</td></tr>
+<tr><td>Hob</td><td><em>6 mm²</em> · 32 A</td><td>7.0 kW</td></tr>
+<tr><td>Sub-board feed</td><td><em>10 mm²</em> · 50 A</td><td>10.9 kW</td></tr>
+</tbody>
+</table>
+<h4>Common loads at 230 V</h4>
+<ul class="ref-loads">
+<li>Kettle · 2.2 kW <b>≈ 9.6 A</b></li>
+<li>Heater · 2 kW <b>≈ 8.7 A</b></li>
+<li>AC · 12,000 BTU <b>≈ 5 A</b></li>
+<li>EV charger · 7.4 kW <b>32 A</b></li>
+</ul>
+<p class="ref-formulas"><b>I = P ÷ (230 × pf)</b> single-phase<br>
+<b>I = P ÷ (√3 × 400 × pf)</b> three-phase<br>
+<b>kWh = kW × hours</b> energy used</p>
+<p class="ref-note">30 mA RCD on sockets and bathrooms · voltage drop ≤ 3% lighting, ≤ 5% other circuits. Bigger sizes and aluminium ratings are in the Cable size &amp; amps tab.</p>
+</article>
+</div>
 
 <article class="tool-panel dark" aria-labelledby="sim-h">
 <p class="tool-kicker">Simulation · Learn by playing</p>
@@ -966,6 +1012,7 @@ footer{border-top:1px solid var(--line)}
 </div>
 <p class="sim-status" id="simStatus" aria-live="polite">K1 dropped out — motor stopped. Tap START.</p>
 <p class="system-flow"><b>START</b> → K1 coil → contacts close → <b>motor runs</b> · seal-in keeps K1 on after START springs back</p>
+<p class="sim-learn"><b>In this lab</b>Seal-in latching, overload protection and safe restart after a fault — the same control circuit behind real motor starters on site.</p>
 </article>
 
 </div>
@@ -1266,7 +1313,7 @@ function autoFire(){
 }
 renderFire();
 if(!reducedMotion){fireAutoTimer=window.setTimeout(autoFire,2200);}
-/* Electrical calculator (English) */
+/* Electrical calculator */
 function fmt(n,d){
   if(!isFinite(n)){return '\u2014';}
   var s=n.toLocaleString('en-GB',{maximumFractionDigits:(d===undefined?2:d),minimumFractionDigits:0});
