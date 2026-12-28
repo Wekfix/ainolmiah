@@ -287,8 +287,16 @@ body.motion-paused .traces .flow,body.motion-paused .stage .current,body.motion-
 .ctl-fire.active{background:#ef4444;border-color:#ef4444;color:#fff}
 .ctl-reset.active{background:#34d399;border-color:#34d399;color:#04150c}
 /* Electrical tools: calculator + relay lab */
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 @media (max-width:900px){.tools-grid{grid-template-columns:1fr}}
+/* Both tool columns end at the same line: whichever side is taller sets the
+   row height, the other stretches to match instead of leaving empty space. */
+.tools-col>.ref{flex:1 0 auto}
+.tool-panel.dark{display:flex;flex-direction:column}
+.tool-panel.dark .sim-svg{flex:1 0 auto}
+.ref{display:flex;flex-direction:column}
+.ref .ref-note{margin-top:auto;padding-top:14px}
+@media (max-width:900px){.tool-panel.dark .sim-svg{flex:none}.ref .ref-note{margin-top:12px;padding-top:0}}
 .tool-panel{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3.4vw,30px);background:var(--surface)}
 .tool-panel.dark{background-color:var(--navy);background-image:linear-gradient(rgba(96,150,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(96,150,205,.07) 1px,transparent 1px);background-size:28px 28px;color:#eaf3fd;border-color:transparent}
 .tool-kicker{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
